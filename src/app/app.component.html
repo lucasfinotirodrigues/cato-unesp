@@ -1,0 +1,95 @@
+<div class="site-shell">
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="CATO UNESP - início" (click)="closeMenu()">
+      <span class="brand-mark">CATO</span><span class="brand-dot">•</span><span>UNESP</span>
+    </a>
+    <button class="menu-button" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+    <nav [class.open]="menuOpen" aria-label="Navegação principal">
+      <a href="#sobre" (click)="closeMenu()">Quem somos</a>
+      <a href="#gestao" (click)="closeMenu()">Gestão</a>
+      <a href="#acoes" (click)="closeMenu()">Ações</a>
+      <a href="#escuta" (click)="closeMenu()">Escuta</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero section-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> UNESP · FFC · MARÍLIA</p>
+        <h1>O CA é feito<br>por <em>nós.</em></h1>
+        <p class="hero-text">Somos o Centro Acadêmico de Terapia Ocupacional Rita de Cássia Tibério Araújo — um espaço de representação, presença e movimento.</p>
+        <a class="button button-primary" href="#sobre">vem conhecer <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="Mascote polvo do CATO">
+        <span class="bubble bubble-one"></span><span class="bubble bubble-two"></span><span class="sparkle sparkle-one">✦</span>
+        <div class="sticker-note">desde<br><strong>1996</strong></div>
+        <img src="assets/mascote-original.jpeg" alt="Ilustração de polvo roxo CATO" />
+        <p class="art-caption">TERAPIA<br>OCUPACIONAL</p>
+      </div>
+      <a class="scroll-cue" href="#sobre" aria-label="Ir para quem somos"><span>↓</span> role para explorar</a>
+    </section>
+
+    <section id="sobre" class="about section-grid">
+      <div class="section-label"><span>01</span> QUEM SOMOS</div>
+      <div class="about-copy">
+        <h2>Um CA que escuta,<br><em>articula e movimenta.</em></h2>
+        <p>O Centro Acadêmico de Terapia Ocupacional Rita de Cássia Tibério Araújo é a entidade estudantil que representa os interesses e direitos das pessoas estudantes do curso de Terapia Ocupacional da UNESP FFC.</p>
+        <p>Somos porta-voz da turma: organizamos eventos, mediamos conflitos, apoiamos estudantes e levamos nossas pautas ao CCTO e ao DEFFITO.</p>
+      </div>
+      <aside class="about-pills" aria-label="Frentes de atuação">
+        <div><span>✦</span><strong>Representação</strong><small>No CCTO e DEFFITO</small></div>
+        <div><span>⌁</span><strong>Acolhimento</strong><small>Escuta das demandas</small></div>
+        <div><span>↗</span><strong>Movimento</strong><small>Eventos e cultura</small></div>
+      </aside>
+    </section>
+
+    <section id="gestao" class="management">
+      <div class="section-grid management-intro">
+        <div class="section-label light"><span>02</span> A NOSSA GESTÃO</div>
+        <div><p class="eyebrow light-eyebrow">GESTÃO 2026</p><h2>Conheça a<br><em>Gestão Lume.</em></h2></div>
+        <p class="intro-note">Uma gestão que quer iluminar percursos, criar pontes e fazer da participação estudantil uma prática coletiva.</p>
+      </div>
+      <div class="member-marquee" aria-hidden="true">LUME · LUME · LUME · LUME · LUME · LUME ·</div>
+      <div class="members-wrap">
+        <article *ngFor="let member of members; let i = index" class="member-card" [class.featured]="i === 0">
+          <span class="member-index">0{{ i + 1 }}</span>
+          <div class="member-avatar">{{ member.name.charAt(0) }}</div>
+          <div><p>{{ member.role }}</p><h3>{{ member.name }}</h3><span class="role-tag">{{ member.tag }}</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="acoes" class="actions">
+      <div class="section-grid actions-head">
+        <div class="section-label"><span>03</span> O QUE JÁ ROLOU</div>
+        <div><h2>Fazer junto é<br>nosso <em>jeito.</em></h2><p>Entre encontros, viagens e trocas, a gente ocupa a universidade com cuidado e curiosidade.</p></div>
+      </div>
+      <div class="event-list">
+        <article *ngFor="let event of events" class="event-card" [class]="'event-card ' + event.tone">
+          <div class="event-meta"><span>{{ event.number }}</span><span>{{ event.type }}</span></div>
+          <h3>{{ event.title }}</h3>
+          <p>{{ event.text }}</p>
+          <span class="event-arrow">↗</span>
+        </article>
+        <article class="month-to event-card">
+          <div><p class="mini-label">VEM AÍ · OUTUBRO</p><h3>Mês da<br>TO 2026</h3><p>Palestras · vivências · oficinas · sorteios · exposições e muita interação.</p><a href="#escuta">quero acompanhar <span>→</span></a></div>
+          <img src="assets/tartaruga-original.jpeg" alt="Ilustração de tartaruga do CATO" />
+        </article>
+      </div>
+    </section>
+
+    <section id="escuta" class="listen section-grid">
+      <div class="listen-heading"><p class="eyebrow"><span></span> CANAIS DE ESCUTA</p><h2>Sua voz<br>faz <em>maré.</em></h2><p>Tem uma demanda, uma ideia ou algo que precisa chegar até o CA? A gente quer te ouvir.</p></div>
+      <div class="contact-links">
+        <a class="contact-card form" href="https://docs.google.com/forms/d/e/1FAIpQLSdraKwH_wPW1dvwjkBTpGnWIQ3UE7ocV5TH55KTttxq2OZHiA/viewform?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio" target="_blank" rel="noopener"><span class="contact-icon">✎</span><div><p>ESCUTA ATIVA DO CA</p><h3>Conta pra gente</h3><small>questionário de demandas</small></div><b>↗</b></a>
+        <a class="contact-card instagram" href="https://www.instagram.com/cato.unesp" target="_blank" rel="noopener"><span class="contact-icon">◎</span><div><p>INSTAGRAM</p><h3>@cato.unesp</h3><small>acompanhe o nosso dia a dia</small></div><b>↗</b></a>
+        <a class="contact-card links" href="https://linktr.ee/CATO.UNESP" target="_blank" rel="noopener"><span class="contact-icon">↗</span><div><p>LINKS DO CATO</p><h3>Linktree</h3><small>todos os nossos caminhos</small></div><b>↗</b></a>
+      </div>
+      <div class="listen-art"><span>✦</span><img src="assets/selo-original.jpeg" alt="Selo do Centro Acadêmico de Terapia Ocupacional" /></div>
+    </section>
+  </main>
+
+  <footer><span>CATO · UNESP FFC</span><span>TERAPIA OCUPACIONAL</span><span>GESTÃO LUME 2026</span><span>feito com presença · ♡</span></footer>
+</div>
