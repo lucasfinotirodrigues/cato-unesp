@@ -11,6 +11,12 @@
     overflow: clip;
 }
 
+/* Imagens e conteúdo de grids não devem aumentar a largura da página. */
+:host img {
+    display: block;
+    max-inline-size: 100%;
+}
+
 .topbar {
     height: 76px;
     padding: 0 clamp(1.25rem, 5vw, 5.6rem);
@@ -131,8 +137,9 @@ h3 {
 
 h1 {
     color: var(--blue);
-    font-size: clamp(4.3rem, 8.6vw, 9.4rem);
+    font-size: clamp(3.25rem, 8.6vw, 9.4rem);
     font-weight: 800;
+    overflow-wrap: anywhere;
 }
 
 h1 em,
@@ -178,10 +185,11 @@ h2 em {
     min-height: 495px;
     display: grid;
     place-items: center;
+    min-width: 0;
 }
 
 .hero-art img {
-    width: min(610px, 50vw);
+    width: min(610px, 100%);
     mix-blend-mode: multiply;
     /* Intensifica os traços do mascote sobre o fundo azul-claro. */
     filter: brightness(.98) contrast(1.44) saturate(1.5) drop-shadow(0 10px 14px rgba(16, 46, 59, .16));
@@ -314,8 +322,9 @@ h2 em {
 .actions h2,
 .listen h2,
 .management h2 {
-    font-size: clamp(3.1rem, 5.2vw, 5.8rem);
+    font-size: clamp(2.35rem, 5.2vw, 5.8rem);
     color: var(--ink);
+    overflow-wrap: anywhere;
 }
 
 .about-copy p {
@@ -439,6 +448,11 @@ h2 em {
     transition: transform .2s;
 }
 
+.member-card > div,
+.contact-card > div {
+    min-width: 0;
+}
+
 .member-card:hover {
     transform: translateY(-5px) rotate(-1deg);
 }
@@ -464,6 +478,8 @@ h2 em {
 .member-avatar {
     width: 51px;
     height: 51px;
+    padding: 0;
+    border: 0;
     background: var(--ice);
     color: var(--blue);
     display: grid;
@@ -472,6 +488,27 @@ h2 em {
     font-family: 'League Spartan';
     font-size: 1.8rem;
     font-weight: 800;
+    overflow: hidden;
+}
+
+button.member-avatar {
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+button.member-avatar:hover,
+button.member-avatar:focus-visible {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px rgba(156, 47, 159, .35);
+    outline: 0;
+}
+
+.member-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
 }
 
 .member-card p {
@@ -490,6 +527,7 @@ h2 em {
 .member-card h3 {
     font-size: clamp(1.25rem, 1.75vw, 1.7rem);
     line-height: .98;
+    overflow-wrap: anywhere;
 }
 
 .role-tag {
@@ -502,6 +540,97 @@ h2 em {
     letter-spacing: .08em;
     text-transform: uppercase;
     font-weight: 700;
+}
+
+.member-card.participant .role-tag {
+    background: var(--purple);
+    color: #fff;
+}
+
+.member-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    padding: 1.25rem;
+    display: grid;
+    place-items: center;
+    background: rgba(16, 46, 59, .74);
+    backdrop-filter: blur(6px);
+}
+
+.member-modal {
+    width: min(760px, calc(100vw - 2.5rem));
+    height: min(560px, calc(100svh - 2.5rem));
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .32);
+}
+
+.member-modal > img {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-modal-copy {
+    align-self: end;
+    min-width: 0;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.2rem);
+}
+
+.member-modal-copy p {
+    margin: 0 0 .7rem;
+    color: var(--purple);
+    font-size: .68rem;
+    letter-spacing: .13em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.member-modal-copy h2 {
+    color: var(--blue);
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    overflow-wrap: anywhere;
+}
+
+.member-modal-copy span {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: .25rem .55rem;
+    background: var(--ice);
+    color: var(--blue);
+    font-size: .61rem;
+    letter-spacing: .08em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.member-modal-close {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    z-index: 1;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.member-modal-close:hover,
+.member-modal-close:focus-visible {
+    background: var(--purple);
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
 
 .actions {
@@ -707,6 +836,7 @@ h2 em {
 
 .contact-card h3 {
     font-size: 1.28rem;
+    overflow-wrap: anywhere;
 }
 
 .contact-card small {
@@ -771,7 +901,7 @@ footer {
     }
 
     .hero-art img {
-        width: min(570px, 92vw);
+        width: min(570px, 90%);
     }
 
     .art-caption {
@@ -909,6 +1039,21 @@ footer {
 
     .member-card {
         min-height: 135px;
+    }
+
+    .member-modal {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        max-width: 430px;
+    }
+
+    .member-modal > img {
+        min-height: 0;
+        height: 100%;
+    }
+
+    .member-modal-copy {
+        padding: 1.7rem 1.5rem 2rem;
     }
 
     .member-marquee {

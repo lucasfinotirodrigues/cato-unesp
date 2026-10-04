@@ -1,5 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
+interface Member {
+  role: string;
+  name: string;
+  tag: string;
+  photo?: string;
+  participant?: boolean;
+}
 
 @Component({
   selector: 'app-root',
@@ -10,19 +18,20 @@ import { CommonModule } from '@angular/common';
 })
 export class AppComponent {
   menuOpen = false;
+  selectedMember: Member | null = null;
 
-  readonly members = [
-    { role: 'Diretora', name: 'Isadora Martin', tag: 'direção' },
-    { role: 'Vice-diretora', name: 'Lívia Oliveira', tag: 'direção' },
-    { role: 'Secretária', name: 'Ana Julia Nambu', tag: 'secretaria' },
-    { role: 'Tesouraria', name: 'Sofia Saragossa', tag: 'finanças' },
-    { role: 'Tesouraria', name: 'Láizza Costa', tag: 'finanças' },
-    { role: 'Gestão', name: 'Emmanuelle Zarpelão', tag: 'gestao' },
-    { role: 'Gestão', name: 'Rebeca Skleim', tag: 'gestao' },
-    { role: 'Eventos', name: 'Helena Gomes', tag: 'eventos' },
-    { role: 'Eventos', name: 'Yanina Lizeo', tag: 'eventos' },
-    { role: 'Sóciocultural', name: 'Eduardo Britto', tag: 'cultura' },
-    { role: 'Sóciocultural', name: 'Suzanna Corrêa', tag: 'cultura' },
+  readonly members: Member[] = [
+    { role: 'Diretora', name: 'Isadora Martin', tag: 'direção', photo: 'assets/Isadora.jpg' },
+    { role: 'Vice-diretora', name: 'Lívia Oliveira', tag: 'direção', photo: 'assets/Livia Oliveira.png' },
+    { role: 'Secretária', name: 'Ana Julia Nambu', tag: 'secretaria', photo: 'assets/Ana Julia Nambu.jpg' },
+    { role: 'Tesouraria', name: 'Sofia Saragossa', tag: 'finanças', photo: 'assets/Sofia Saragossa.jpg' },
+    { role: 'Tesouraria', name: 'Láizza Costa', tag: 'finanças', photo: 'assets/Láizza Costa.jpg' },
+    { role: 'Eventos', name: 'Helena Gomes', tag: 'eventos', photo: 'assets/Helena Gomes.jpg' },
+    { role: 'Eventos', name: 'Yanina Lizeo', tag: 'eventos', photo: 'assets/Yanina.jpg' },
+    { role: 'Sóciocultural', name: 'Eduardo Britto', tag: 'cultura', photo: 'assets/Eduardo Britto.jpg' },
+    { role: 'Sóciocultural', name: 'Suzanna Corrêa', tag: 'cultura', photo: 'assets/Suzanna Corrêa.jpg' },
+    { role: 'Gestão', name: 'Emmanuelle Zarpelão', tag: 'membro participante', photo: 'assets/Emmanuelle Zarpelão (membro participante).jpg', participant: true },
+    { role: 'Gestão', name: 'Rebeca Skleim', tag: 'membro participante', participant: true , photo: 'assets/Rebeca Skleim (membro participante).jpg'},
   ];
 
   readonly events = [
@@ -34,4 +43,13 @@ export class AppComponent {
   ];
 
   closeMenu(): void { this.menuOpen = false; }
+
+  openMember(member: Member): void {
+    if (member.photo) this.selectedMember = member;
+  }
+
+  closeMember(): void { this.selectedMember = null; }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void { this.closeMember(); }
 }

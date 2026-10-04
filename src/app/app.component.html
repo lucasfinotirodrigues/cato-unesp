@@ -53,9 +53,12 @@
       </div>
       <div class="member-marquee" aria-hidden="true">LUME · LUME · LUME · LUME · LUME · LUME ·</div>
       <div class="members-wrap">
-        <article *ngFor="let member of members; let i = index" class="member-card" [class.featured]="i === 0">
+        <article *ngFor="let member of members; let i = index" class="member-card" [class.featured]="i === 0" [class.participant]="member.participant">
           <span class="member-index">0{{ i + 1 }}</span>
-          <div class="member-avatar">{{ member.name.charAt(0) }}</div>
+          <button *ngIf="member.photo; else memberInitial" class="member-avatar" type="button" (click)="openMember(member)" [attr.aria-label]="'Ampliar foto de ' + member.name">
+            <img [src]="member.photo" [alt]="'Foto de ' + member.name" />
+          </button>
+          <ng-template #memberInitial><div class="member-avatar" aria-hidden="true">{{ member.name.charAt(0) }}</div></ng-template>
           <div><p>{{ member.role }}</p><h3>{{ member.name }}</h3><span class="role-tag">{{ member.tag }}</span></div>
         </article>
       </div>
@@ -92,4 +95,16 @@
   </main>
 
   <footer><span>CATO · UNESP FFC</span><span>TERAPIA OCUPACIONAL</span><span>GESTÃO LUME 2026</span><span>feito com presença · ♡</span></footer>
+</div>
+
+<div *ngIf="selectedMember as member" class="member-modal-backdrop" (click)="closeMember()">
+  <section class="member-modal" role="dialog" aria-modal="true" aria-labelledby="member-modal-name" (click)="$event.stopPropagation()">
+    <button class="member-modal-close" type="button" (click)="closeMember()" aria-label="Fechar perfil">×</button>
+    <img [src]="member.photo" [alt]="'Foto ampliada de ' + member.name" />
+    <div class="member-modal-copy">
+      <p>{{ member.role }}</p>
+      <h2 id="member-modal-name">{{ member.name }}</h2>
+      <span>{{ member.tag }}</span>
+    </div>
+  </section>
 </div>
