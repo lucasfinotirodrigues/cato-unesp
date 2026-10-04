@@ -183,7 +183,8 @@ h2 em {
 .hero-art img {
     width: min(610px, 50vw);
     mix-blend-mode: multiply;
-    filter: contrast(1.13) saturate(1.14);
+    /* Intensifica os traços do mascote sobre o fundo azul-claro. */
+    filter: brightness(.98) contrast(1.44) saturate(1.5) drop-shadow(0 10px 14px rgba(16, 46, 59, .16));
     transform: rotate(-4deg);
     position: relative;
     z-index: 2;
