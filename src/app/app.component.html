@@ -75,6 +75,7 @@
           <h3>{{ event.title }}</h3>
           <p>{{ event.text }}</p>
           <span class="event-arrow">↗</span>
+          <button class="event-card-open" type="button" (click)="openGallery(event)" [attr.aria-label]="'Abrir galeria do evento ' + event.title"></button>
         </article>
         <article class="month-to event-card">
           <div><p class="mini-label">VEM AÍ · OUTUBRO</p><h3>Mês da<br>TO 2026</h3><p>Palestras · vivências · oficinas · sorteios · exposições e muita interação.</p><a href="#escuta">quero acompanhar <span>→</span></a></div>
@@ -105,6 +106,24 @@
       <p>{{ member.role }}</p>
       <h2 id="member-modal-name">{{ member.name }}</h2>
       <span>{{ member.tag }}</span>
+    </div>
+  </section>
+</div>
+
+<div *ngIf="selectedGallery as gallery" class="gallery-backdrop" (click)="closeGallery()">
+  <section class="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" (click)="$event.stopPropagation()">
+    <header class="gallery-header">
+      <div><p>{{ gallery.type }} · {{ gallery.number }}</p><h2 id="gallery-modal-title">{{ gallery.title }}</h2></div>
+      <button class="gallery-close" type="button" (click)="closeGallery()" aria-label="Fechar galeria">×</button>
+    </header>
+    <div class="gallery-stage">
+      <img [src]="gallery.photos[galleryIndex]" [alt]="'Foto ' + (galleryIndex + 1) + ' de ' + gallery.photos.length + ' do evento ' + gallery.title" />
+      <button *ngIf="gallery.photos.length > 1" class="gallery-nav previous" type="button" (click)="previousPhoto()" aria-label="Foto anterior">←</button>
+      <button *ngIf="gallery.photos.length > 1" class="gallery-nav next" type="button" (click)="nextPhoto()" aria-label="Próxima foto">→</button>
+      <p class="gallery-count">{{ galleryIndex + 1 }} / {{ gallery.photos.length }}</p>
+    </div>
+    <div *ngIf="gallery.photos.length > 1" class="gallery-pagination" aria-label="Selecionar foto">
+      <button *ngFor="let photo of gallery.photos; let i = index" type="button" [class.active]="i === galleryIndex" (click)="selectPhoto(i)" [attr.aria-label]="'Ver foto ' + (i + 1)"></button>
     </div>
   </section>
 </div>

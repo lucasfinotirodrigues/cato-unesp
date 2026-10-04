@@ -667,6 +667,25 @@ button.member-avatar:focus-visible {
     overflow: hidden;
 }
 
+.event-card-open {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.event-card-open:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: -5px;
+}
+
+.event-card:hover .event-arrow {
+    transform: translate(4px, -4px);
+}
+
 .event-card.blue {
     background: #fff;
 }
@@ -713,6 +732,156 @@ button.member-avatar:focus-visible {
     position: absolute;
     top: 3rem;
     right: 1.3rem;
+    transition: transform .2s;
+    pointer-events: none;
+}
+
+.gallery-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    padding: 1.25rem;
+    display: grid;
+    place-items: center;
+    background: rgba(16, 46, 59, .8);
+    backdrop-filter: blur(7px);
+}
+
+.gallery-modal {
+    width: min(980px, calc(100vw - 2.5rem));
+    max-height: min(780px, calc(100svh - 2.5rem));
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+}
+
+.gallery-header {
+    min-width: 0;
+    padding: 1.2rem 1.35rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.gallery-header p {
+    margin: 0 0 .45rem;
+    color: var(--purple);
+    font-size: .61rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.gallery-header h2 {
+    color: var(--blue);
+    font-size: clamp(1.4rem, 3vw, 2.25rem);
+    overflow-wrap: anywhere;
+}
+
+.gallery-close,
+.gallery-nav {
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+}
+
+.gallery-close {
+    flex: 0 0 auto;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--ink);
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.gallery-stage {
+    min-height: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: #091d26;
+}
+
+.gallery-stage img {
+    width: 100%;
+    height: min(60vh, 580px);
+    object-fit: contain;
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    background: rgba(16, 46, 59, .8);
+    font-size: 1.35rem;
+    transform: translateY(-50%);
+    transition: background .2s, transform .2s;
+}
+
+.gallery-nav:hover,
+.gallery-nav:focus-visible,
+.gallery-close:hover,
+.gallery-close:focus-visible {
+    background: var(--purple);
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.gallery-nav.previous { left: 1rem; }
+.gallery-nav.next { right: 1rem; }
+.gallery-nav.previous:hover { transform: translate(-3px, -50%); }
+.gallery-nav.next:hover { transform: translate(3px, -50%); }
+
+.gallery-count {
+    position: absolute;
+    right: 1rem;
+    bottom: .85rem;
+    margin: 0;
+    padding: .3rem .55rem;
+    border-radius: 99px;
+    background: rgba(16, 46, 59, .78);
+    color: #fff;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.gallery-pagination {
+    min-height: 3.5rem;
+    padding: .75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .38rem;
+    overflow-x: auto;
+}
+
+.gallery-pagination button {
+    flex: 0 0 auto;
+    width: .5rem;
+    height: .5rem;
+    border: 0;
+    border-radius: 99px;
+    padding: 0;
+    background: #b5c4c9;
+    cursor: pointer;
+    transition: width .2s, background .2s;
+}
+
+.gallery-pagination button.active {
+    width: 1.45rem;
+    background: var(--purple);
+}
+
+.gallery-pagination button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
 }
 
 .month-to {
@@ -1056,6 +1225,10 @@ footer {
         padding: 1.7rem 1.5rem 2rem;
     }
 
+    .gallery-stage img {
+        height: min(57svh, 470px);
+    }
+
     .member-marquee {
         margin-top: 2.5rem;
     }
@@ -1076,6 +1249,36 @@ footer {
     .event-card.purple {
         min-height: 285px;
     }
+
+    .gallery-backdrop {
+        padding: .75rem;
+    }
+
+    .gallery-modal {
+        width: calc(100vw - 1.5rem);
+        max-height: calc(100svh - 1.5rem);
+    }
+
+    .gallery-header {
+        padding: 1rem;
+    }
+
+    .gallery-header h2 {
+        font-size: 1.35rem;
+        line-height: .98;
+    }
+
+    .gallery-stage img {
+        height: min(55svh, 400px);
+    }
+
+    .gallery-nav {
+        width: 2.45rem;
+        height: 2.45rem;
+    }
+
+    .gallery-nav.previous { left: .65rem; }
+    .gallery-nav.next { right: .65rem; }
 
     .listen {
         grid-template-columns: 1fr;
